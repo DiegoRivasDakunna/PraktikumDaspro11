@@ -3,25 +3,39 @@ package Pertemuan14;
 import java.util.Scanner;
 
 public class HitungBalok11 {
+    static int hitungLuas(int pjg, int lb) {
+        int Luas = pjg * lb;
+        return Luas;
+    }
+
+    static int hitungVolume(int tinggi, int a, int b) {
+        int volume = hitungLuas(a, b) * tinggi;
+        return volume;
+    }
+
+    static int hitungLuasPermukaanBalok(int p, int l, int t) {
+        int luasPermukaan = 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
+        return luasPermukaan;
+    }
+
     public static void main(String[] args) {
-        Scanner Diego = new Scanner(System.in);
-        int p, l, t, L, vol;
+        Scanner input = new Scanner(System.in);
 
-        System.out.println("Masukkan panjang");
-        p = Diego.nextInt();
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("=== Balok ke-" + i + " ===");
+            System.out.print("Masukkan panjang: ");
+            int p = input.nextInt();
+            System.out.print("Masukkan lebar: ");
+            int l = input.nextInt();
+            System.out.print("Masukkan tinggi: ");
+            int t = input.nextInt();
 
-        System.out.println("Masukkan lebar");
-        l = Diego.nextInt();
+            int vol = hitungVolume(t, p, l);
+            int lp = hitungLuasPermukaanBalok(p, l, t);
 
-        System.out.println("Masukkan tinggi");
-        t = Diego.nextInt();
-
-        L = p * l;
-        System.out.println("Luas persegi panjang adalah " + L);
-
-        vol = p * l * t;
-        System.out.println("Volume balok adalah " + vol);
-
-        Diego.close();
+            System.out.println("Volume Balok adalah " + vol);
+            System.out.println("Luas Permukaan Balok adalah " + lp + "\n");
+        }
+        input.close();
     }
 }
