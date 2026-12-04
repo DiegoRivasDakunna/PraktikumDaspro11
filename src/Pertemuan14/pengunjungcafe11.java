@@ -1,23 +1,27 @@
 package Pertemuan14;
 
 public class pengunjungcafe11 {
-    static void daftarPengunjung(String... namaPengunjung) {
+    static void daftarPengunjung(int nomorMeja, String... namaPengunjung) {
+        System.out.println("Nomor Meja: " + nomorMeja);
         System.out.println("Daftar Nama Pengunjung:");
         for (String nama : namaPengunjung) {
             System.out.println("- " + nama);
         }
     }
 
-    public static void main(String[] args) {
-        daftarPengunjung("Ali", "Budi", "Citra");
-        System.out.println();
-        daftarPengunjung("Andi");
-        System.out.println();
-        daftarPengunjung("Doni", "Eti", "Fahmi", "Galih");
-        System.out.println();
+    // Uji 3a: varargs diletakkan sebelum parameter biasa -> Compile error: varargs parameter must be the last parameter
+    // static void daftarPengunjungSalahUrutan(String... namaPengunjung, int nomorMeja) {
+    // }
 
-        String[] tamu = {"Ali", "Budi", "Citra"};
-        daftarPengunjung(tamu);
+    // Uji 3b: lebih dari satu parameter varargs -> Compile error: varargs parameter must be the last parameter
+    // static void daftarPengunjungDuaVarargs(String... namaPengunjung, int... nomorMeja) {
+    // }
+
+    public static void main(String[] args) {
+        daftarPengunjung(1, "Ali", "Budi", "Citra");
+        System.out.println();
+        daftarPengunjung(2, "Andi");
+        System.out.println();
+        daftarPengunjung(3); // 0 nama pengunjung setelah nomor meja tetap valid
     }
 }
-
