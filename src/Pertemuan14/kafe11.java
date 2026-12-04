@@ -4,9 +4,6 @@ import java.util.Scanner;
 
 public class kafe11 {
 
-
-  public class KafeNoAbsen {
-
     public static void Menu(String namaPelanggan, boolean isMember) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
 
@@ -32,20 +29,33 @@ public class kafe11 {
     }
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner Diego = new Scanner(System.in);
         Menu("Andi", true);
 
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = sc.nextInt();
+        int totalKeseluruhan = 0;
+        String lanjut = "y";
 
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = sc.nextInt();
+        while (lanjut.equalsIgnoreCase("y")) {
+            System.out.print("\nMasukkan nomor menu yang ingin Anda pesan (1-6): ");
+            int pilihanMenu = Diego.nextInt();
 
-        int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+            } else {
+                System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+                int banyakItem = Diego.nextInt();
 
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+                int subtotal = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+                totalKeseluruhan += subtotal;
+                System.out.println("Subtotal item ini: Rp" + subtotal);
+            }
 
-        sc.close();
+            System.out.print("Apakah ingin memesan menu lain? (y/n): ");
+            lanjut = Diego.next();
+        }
+
+        System.out.println("\nTotal keseluruhan pesanan Anda: Rp" + totalKeseluruhan);
+
+        Diego.close();
     }
-}
 }
