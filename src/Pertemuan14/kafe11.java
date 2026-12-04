@@ -15,5 +15,7 @@ public class kafe11 {
 
     public static void main(String[] args) {
         Menu();
+        Menu();
+        Menu();
     }
 }
